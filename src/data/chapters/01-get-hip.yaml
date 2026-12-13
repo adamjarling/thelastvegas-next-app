@@ -1,0 +1,43 @@
+order: 1
+years: 2003–2006
+title: Get Hip and a factory loft
+body: We moved into a former factory space in Chicago’s West Loop, signed with Get Hip Recordings
+  and cut the first record in two days. Matt Tanner sang on it. Chad Cherry took over in 2005, and
+  we made a second Get Hip record and went back to Europe.
+photos:
+  - seal-the-deal-poster
+events:
+  - date: "2003"
+    text: Signed to Get Hip Recordings.
+    cite: Get Hip bio
+    source: "band-archive: raw/research-2026-09-thelastvegas.md (external, see BF)"
+  - date: "2004"
+    text: "*Lick ’Em and Leave ’Em* (GH-1117), two days at Volume Studios with Sanford Parker."
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+  - date: 2004-12
+    text: Matt Tanner leaves.
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+  - date: "2005"
+    text: Chad Cherry joins on vocals; Anthony Rubino takes over bass.
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+  - date: 2006-01
+    text: Sign with Teenage Head Booking in Belgium.
+    cite: press
+    source: "band-archive: raw/research-2026-09-thelastvegas.md (external, see BF)"
+  - date: "2006"
+    text: "*Seal the Deal* (GH-1133). Adam designs the sleeve."
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+  - date: 2006-05
+    text: Six weeks in Europe, our second time over.
+    cite: press
+    source: "band-archive: raw/research-2026-09-thelastvegas.md (external, see BF)"
+    end: 2006-07
+  - date: unknown
+    text: "Our first European tour: when and where."
+    missing: true
+    source: "band-archive: bands/band-the-last-vegas.md"
+source: "band-archive: bands/band-the-last-vegas.md"

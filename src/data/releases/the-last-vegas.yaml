@@ -1,0 +1,18 @@
+title: The Last Vegas
+year: 2008
+type: LP
+counted: true
+label: Our own
+cover: ../../assets/covers/selftitled.jpg
+notes: Recorded at Rax Traxx. Six of these songs got re-cut for the next record.
+credits:
+  - role: Artwork
+    name: Mary Westadt
+  - role: Bass
+    name: Anthony Rubino and Adam Arling
+links:
+  - label: Spotify
+    url: https://open.spotify.com/album/1UIs4KmQEcLHdcKNvQwejM
+source: "band-archive: bands/band-the-last-vegas.md (Releases, pinned artwork and bass credits);
+  band-archive: raw/email-2026-11-tlv-diary-2001-2009.md; cover and link: old thelastvegas.com
+  source, data/albums.ts (main @ b7df8ed)"

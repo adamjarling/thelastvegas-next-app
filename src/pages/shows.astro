@@ -1,8 +1,99 @@
 ---
 import Base from "../layouts/Base.astro";
+import Figure from "../components/Figure.astro";
+import { inline, pick, shows, when } from "../lib/content";
+import { site } from "../site";
+
+const all = await shows();
+const dated = all.filter((s) => s.data.status !== "unknown-date");
+const undated = all.filter((s) => s.data.status === "unknown-date");
+const [stage, spain] = await pick(["summerfest-2024-stage", "spain-poster"]);
 ---
-<Base title="Shows">
-  <section class="wrap" style="padding-block: 24px 40px">
+<Base title="Shows" description="Where The Last Vegas played, and who with: Mötley Crüe, AC/DC, Guns N’ Roses, Skid Row and a lot of vans.">
+  <section class="wrap top">
     <h1>Shows</h1>
+    <p class="lede">Clubs, festivals, arenas, a lot of vans. Over the years we opened for Mötley Crüe, AC/DC, Guns N’ Roses, ZZ Top, Papa Roach, Buckcherry, Skid Row and The Quireboys, and played with a lot of great bands nobody’s heard of. This list is what we can back up with a poster, a day sheet or an email.</p>
   </section>
+
+  <section class="wrap pics">
+    <div class="wide"><Figure media={stage} sizes="(min-width: 1000px) 760px, 100vw" /></div>
+    <div class="narrow"><Figure media={spain} sizes="(min-width: 1000px) 340px, 70vw" /></div>
+  </section>
+
+  <section class="wrap" aria-labelledby="dated-h">
+    <h2 id="dated-h" class="sr">Dated shows and tours</h2>
+    <table>
+      <thead>
+        <tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Where</th><th scope="col">With</th></tr>
+      </thead>
+      <tbody>
+        {dated.map((s) => (
+          <tr class:list={{ off: s.data.status === "cancelled" }}>
+            <td class="when">{when(s.data)}</td>
+            <td set:html={inline(s.data.what)} />
+            <td>{s.data.where}</td>
+            <td>{s.data.with.join(", ")}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  {undated.length > 0 && (
+    <section class="wrap undated" aria-labelledby="undated-h">
+      <h2 id="undated-h">We don’t have the dates</h2>
+      <p class="note">
+        These happened, but nothing we kept says when.
+        {site.contactEmail && <> If you were there, <a class="u" href={`mailto:${site.contactEmail}`}>tell us</a>.</>}
+      </p>
+      <table>
+        <thead>
+          <tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">With</th></tr>
+        </thead>
+        <tbody>
+          {undated.map((s) => (
+            <tr>
+              <td set:html={inline(s.data.what)} />
+              <td>{s.data.where ?? ""}</td>
+              <td>{s.data.with.join(", ")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )}
 </Base>
+
+<style>
+  .top { padding-block: 24px 40px; }
+  .top p { margin: 20px 0 0; max-width: 44rem; }
+  .lede { font-size: clamp(19px, 1.4vw + 12px, 21px); color: var(--ink-2); }
+
+  .pics { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; padding-bottom: 56px; }
+  .wide { flex: 2.2 1 480px; min-width: 0; }
+  .narrow { flex: 1 1 260px; min-width: 0; max-width: 380px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.5; }
+  thead th {
+    text-align: left; font-family: var(--sans); font-weight: 700; font-size: 15px;
+    color: var(--ink-3); padding: 0 16px 10px 0; border-bottom: 2px solid var(--blood);
+  }
+  td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td.when { font-family: var(--sans); font-weight: 700; font-size: 15px; white-space: nowrap; padding-top: 16px; }
+  tr.off td { color: var(--ink-3); }
+
+  .undated { padding-top: 64px; }
+  .undated h2 { font-size: 36px; }
+  .note { margin: 12px 0 24px; color: var(--ink-3); font-style: italic; }
+
+  @media (max-width: 720px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    table, tbody, tr, td { display: block; }
+    tr { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    td { border: 0; padding: 0; }
+    td.when { padding: 0 0 4px; white-space: normal; }
+    td:empty { display: none; }
+    td:nth-child(n + 3) { color: var(--ink-3); font-size: 16px; }
+    .undated td:nth-child(n + 2) { color: var(--ink-3); font-size: 16px; }
+  }
+</style>

@@ -1,8 +1,93 @@
 ---
 import Base from "../layouts/Base.astro";
+import Figure from "../components/Figure.astro";
+import { chapters, inline, pick, when } from "../lib/content";
+import { site } from "../site";
+
+const list = await Promise.all(
+  (await chapters()).map(async (c) => ({ ...c, pics: await pick(c.data.photos) })),
+);
 ---
-<Base title="The story">
-  <section class="wrap" style="padding-block: 24px 40px">
-    <h1>The story</h1>
+<Base title="The story" description="How The Last Vegas went down, 2003 to now, from the emails, posters and day sheets we kept.">
+  <section class="wrap top">
+    <h1>How it went down</h1>
+    <p class="lede">The short version of twenty-odd years. Every date here comes from something we kept: an email, a poster, a day sheet. Where we don’t know, we say so.</p>
   </section>
+
+  <nav class="wrap jump" aria-label="Chapters">
+    {list.map((c) => <a href={`#${c.id}`}>{c.data.years}</a>)}
+  </nav>
+
+  {list.map((c, i) => (
+    <section id={c.id} class:list={["chapter", { shade: i % 2 === 1 }]} aria-labelledby={`${c.id}-h`}>
+      <div class:list={["wrap", "inner", { flip: i % 2 === 1 }]}>
+        <div class="text">
+          <p class="years">{c.data.years}</p>
+          <h2 id={`${c.id}-h`}>{c.data.title}</h2>
+          <p class="body" set:html={inline(c.data.body)} />
+          <dl class="events">
+            {c.data.events.map((e) => (
+              <div class="ev">
+                <dt>{when(e)}</dt>
+                <dd>
+                  {e.missing ? (
+                    <span class="missing">
+                      Still missing: <Fragment set:html={inline(e.text)} />
+                      {site.contactEmail && <> <a class="u" href={`mailto:${site.contactEmail}`}>Know?</a></>}
+                    </span>
+                  ) : (
+                    <>
+                      <span set:html={inline(e.text)} />
+                      {e.cite && <span class="cite"> ({e.cite})</span>}
+                    </>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class:list={["pics", { single: c.pics.length === 1 }]}>
+          {c.pics.map((m) => <Figure media={m} sizes="(min-width: 1000px) 520px, 100vw" />)}
+        </div>
+      </div>
+    </section>
+  ))}
 </Base>
+
+<style>
+  .top { padding-block: 24px 28px; }
+  .top p { margin: 20px 0 0; max-width: 42rem; }
+  .lede { font-size: clamp(19px, 1.4vw + 12px, 21px); color: var(--ink-2); }
+
+  .jump {
+    display: flex; flex-wrap: wrap; gap: 8px 22px; padding-block: 14px 40px;
+    font-family: var(--sans); font-weight: 700; font-size: 16px;
+  }
+  .jump a { border-bottom: 2px solid var(--blood); }
+  .jump a:hover { border-color: var(--blood-hi); }
+
+  .chapter { border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+  .chapter.shade { background: var(--paper-2); }
+  .inner { display: flex; flex-wrap: wrap; gap: 40px 64px; padding-block: 64px; align-items: flex-start; }
+  .inner.flip { flex-direction: row-reverse; }
+  .text { flex: 1 1 460px; min-width: 0; }
+  .pics { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+  .pics.single { padding-top: 48px; }
+
+  .years { margin: 0 0 8px; font-family: var(--sans); font-weight: 700; font-size: 17px; color: var(--ink-3); }
+  h2 { margin-bottom: 22px; }
+  .body { margin: 0 0 32px; max-width: 38rem; }
+
+  .events { margin: 0; border-top: 2px solid var(--blood); }
+  .ev { display: grid; grid-template-columns: minmax(7.5em, 10em) 1fr; gap: 4px 20px; padding-block: 12px; border-bottom: 1px solid var(--rule); }
+  dt { font-family: var(--sans); font-weight: 700; font-size: 15px; line-height: 1.6; padding-top: 2px; }
+  dd { margin: 0; font-size: 17px; line-height: 1.55; }
+  .cite { color: var(--ink-3); font-size: 15px; font-style: italic; }
+  .missing { color: var(--ink-3); font-style: italic; }
+
+  @media (max-width: 640px) {
+    .inner { padding-block: 48px; }
+    .ev { grid-template-columns: 1fr; }
+    .pics.single { padding-top: 0; }
+  }
+</style>

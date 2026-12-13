@@ -1,8 +1,144 @@
 ---
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
+import Figure from "../components/Figure.astro";
+import { inline, pick, releases } from "../lib/content";
+import { site } from "../site";
+
+const [hero, laminate, daySheet, door, crowd, loft, kegs, guitar, metro, skidRow, europe, summerfest] =
+  await pick([
+    "atlanta-jump", "acdc-laminate", "acdc-day-sheet", "acdc-door", "acdc-crowd",
+    "loft-video-shoot", "motley-kegs", "atlanta-guitar",
+    "metro-2009-poster", "skid-row-2014-poster", "europe-2016-poster", "summerfest-2017-poster",
+  ]);
+const records = (await releases()).filter((r) => r.data.counted);
 ---
-<Base>
-  <section class="wrap" style="padding-block: 24px 40px">
-    <h1>The Last Vegas</h1>
+<Base description="The Last Vegas, a rock and roll band from Chicago: pictures, posters, dates and records, 2003 on.">
+  <section class="wrap hero">
+    <div class="hero-pic">
+      <Figure media={hero} eager sizes="(min-width: 1000px) 640px, 100vw" />
+    </div>
+    <div class="hero-text">
+      <h1>Loud, sweaty and from Chicago.</h1>
+      <p class="lede">We’re The Last Vegas. We started out of an old factory loft in the West Loop, made ten records, and played anywhere that would have us, from basements to arenas.</p>
+      <p class="lede">This is what we kept: the pictures, the posters, the dates, and who was in the van.</p>
+      <p class="go"><a class="u" href="/story">Start at the beginning</a></p>
+    </div>
+  </section>
+
+  <section class="band-strip">
+    <div class="wrap acdc">
+      <div class="acdc-text">
+        <h2>Ten people, then eighteen thousand.</h2>
+        <blockquote>“The night before opening for AC/DC in Des Moines, Iowa with 18,000 people, we played to about 10.”</blockquote>
+        <p class="caption">Adam Arling, talking to Sleaze Roxx in 2020.</p>
+        <p>Saturday, April 17, 2010. Wells Fargo Arena. No soundcheck. Doors at six, us at 7:30, AC/DC at 8:30, out by 10:30. That’s straight off the day sheet taped to the wall.</p>
+        {site.contactEmail ? (
+          <p class="small">We still can’t remember the club with the ten people in it. If you were one of them, <a class="u" href={`mailto:${site.contactEmail}`}>tell us where it was</a>.</p>
+        ) : (
+          <p class="small">We still can’t remember the club with the ten people in it.</p>
+        )}
+      </div>
+      <div class="acdc-pics">
+        <Figure media={laminate} sizes="(min-width: 1000px) 300px, 45vw" />
+        <Figure media={daySheet} sizes="(min-width: 1000px) 300px, 45vw" />
+        <Figure media={door} sizes="(min-width: 1000px) 300px, 45vw" />
+        <Figure media={crowd} sizes="(min-width: 1000px) 300px, 45vw" caption="The room." />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap loft">
+    <Figure media={loft} sizes="(min-width: 1064px) 1000px, 100vw" />
+  </section>
+
+  <section class="wrap records">
+    <div class="head-row">
+      <h2>Ten records</h2>
+      <a class="u" href="/records">Liner notes for all of them</a>
+    </div>
+    <ul class="covers" role="list">
+      {records.map((r) => (
+        <li>
+          <a href={`/records/${r.id}`}>
+            {r.data.cover && (
+              <Image src={r.data.cover} alt="" widths={[240, 400]} sizes="(min-width: 1000px) 200px, 45vw" class="cover" />
+            )}
+            <span class="t" set:html={inline(r.data.title)} />
+            <span class="y">{r.data.year}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap pair">
+    <div class="big"><Figure media={kegs} sizes="(min-width: 1000px) 700px, 100vw" /></div>
+    <div class="small-pic"><Figure media={guitar} sizes="(min-width: 1000px) 460px, 100vw" /></div>
+  </section>
+
+  <section class="wrap posters">
+    <h2>Off the telephone poles</h2>
+    <p class="intro">A few of the posters that survived. There are a couple hundred more in the boxes.</p>
+    <div class="poster-row">
+      <div style="flex: 1 1 200px"><Figure media={metro} sizes="(min-width: 1000px) 260px, 50vw" /></div>
+      <div style="flex: 1.3 1 240px"><Figure media={skidRow} sizes="(min-width: 1000px) 330px, 60vw" /></div>
+      <div style="flex: 1.2 1 220px"><Figure media={europe} sizes="(min-width: 1000px) 300px, 55vw" /></div>
+      <div style="flex: 1.2 1 220px"><Figure media={summerfest} sizes="(min-width: 1000px) 300px, 55vw" /></div>
+    </div>
+  </section>
+
+  <section class="wrap heard">
+    <p>You might have heard us without knowing it: “Apologize” plays in the season 1 finale of <i>Peacemaker</i> on HBO Max, and “Raw Dog” is in <i>Guitar Hero II</i>.</p>
   </section>
 </Base>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-end; padding-block: 24px 40px; }
+  .hero-pic { flex: 1 1 520px; min-width: 0; }
+  .hero-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-bottom: 40px; }
+  .hero-text p { margin: 0; }
+  .lede { font-size: clamp(19px, 1.4vw + 12px, 21px); color: var(--ink-2); }
+  .go { font-family: var(--sans); font-weight: 700; font-size: 18px; }
+
+  .band-strip { border-block: 1px solid var(--rule); background: var(--paper-2); }
+  .acdc { display: flex; flex-wrap: wrap; gap: 48px; padding-block: 64px; }
+  .acdc-text { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .acdc-text p, .acdc-text blockquote { margin: 0; }
+  .acdc-text .caption { margin-top: -8px; }
+  blockquote { font-size: clamp(20px, 1.6vw + 12px, 24px); line-height: 1.5; font-style: italic; }
+  .small { font-size: 16px; color: var(--ink-3); }
+  .acdc-pics { flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-content: start; }
+
+  .loft { padding-block: 72px 24px; }
+  .loft :global(figure) { max-width: 1000px; }
+
+  .records { padding-block: 56px 24px; }
+  .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+  .head-row h2 { font-size: 44px; }
+  .head-row a { font-family: var(--sans); font-weight: 700; font-size: 17px; }
+  .covers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 28px 20px; }
+  .covers a { display: flex; flex-direction: column; gap: 8px; }
+  .cover { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .covers .t { font-family: var(--sans); font-weight: 700; font-size: 17px; line-height: 1.25; }
+  .covers .y { font-size: 15px; color: var(--ink-3); }
+  .covers a:hover .t { color: var(--blood-hi); }
+
+  .pair { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; padding-block: 64px 24px; }
+  .big { flex: 3 1 560px; min-width: 0; }
+  .small-pic { flex: 2 1 340px; min-width: 0; padding-top: 80px; }
+
+  .posters { padding-block: 64px 24px; }
+  .posters h2 { font-size: 44px; margin-bottom: 10px; }
+  .intro { margin: 0 0 28px; max-width: 40rem; color: var(--ink-2); }
+  .poster-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; }
+  .poster-row > div { min-width: 0; }
+
+  .heard { padding-block: 56px 24px; }
+  .heard p { margin: 0; max-width: 44rem; font-size: 21px; color: var(--ink-2); }
+
+  @media (max-width: 640px) {
+    .small-pic { padding-top: 0; }
+    .head-row h2, .posters h2 { font-size: 36px; }
+  }
+</style>

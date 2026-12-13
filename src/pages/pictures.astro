@@ -1,8 +1,36 @@
 ---
 import Base from "../layouts/Base.astro";
+import Figure from "../components/Figure.astro";
+import { pick } from "../lib/content";
+
+// Order from the Theme 1 canvas: mixed eras, posters between photos.
+const items = await pick([
+  "loft-video-shoot", "atlanta-jump", "acdc-laminate", "q101-stage", "motley-kegs",
+  "seal-the-deal-poster", "studio-2011", "motley-tour-live", "motley-bus", "atlanta-guitar",
+  "acdc-door", "portrait-2008", "sweet-salvation-shoot", "skid-row-2014-poster", "hard-rock-hell",
+  "rheine", "europe-2016-poster", "acdc-crowd", "summerfest-2017-poster", "summerfest-2024-guitar",
+  "summerfest-2024-stage", "metro-2009-poster", "spain-poster", "acdc-day-sheet",
+]);
 ---
-<Base title="Pictures">
-  <section class="wrap" style="padding-block: 24px 40px">
+<Base title="Pictures" description="Photos and posters of The Last Vegas, 2006 to 2024, with the photographer’s name when we know it.">
+  <section class="wrap top">
     <h1>Pictures</h1>
+    <p class="lede">Out of the shoeboxes and off the hard drives. Every picture has the photographer’s name on it when we know it. When we don’t, we’d like to.</p>
+  </section>
+
+  <section class="wrap wall">
+    {items.map((m, i) => (
+      <Figure media={m} eager={i < 2} sizes="(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw" />
+    ))}
   </section>
 </Base>
+
+<style>
+  .top { padding-block: 24px 40px; }
+  .top p { margin: 20px 0 0; max-width: 42rem; }
+  .lede { font-size: clamp(19px, 1.4vw + 12px, 21px); color: var(--ink-2); }
+
+  /* Columns, not a grid: each picture keeps its own shape. */
+  .wall { columns: 3 300px; column-gap: 28px; }
+  .wall :global(figure) { break-inside: avoid; margin-bottom: 36px; }
+</style>

@@ -1,0 +1,110 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Figure from "../../components/Figure.astro";
+import { inline, pick, releases } from "../../lib/content";
+import { site } from "../../site";
+
+export async function getStaticPaths() {
+  const all = await releases();
+  return all.filter((r) => r.data.type !== "reissue").map((r) => ({ params: { id: r.id }, props: { r } }));
+}
+const { r } = Astro.props;
+const d = r.data;
+const pics = await pick(d.photos);
+const coverCredit = d.credits.filter((c) => c.role === "Artwork" || c.role === "Sleeve" || c.role === "Cover photo");
+const otherCredits = d.credits.filter((c) => !coverCredit.includes(c));
+const unknownCoverPhoto = coverCredit.some((c) => c.role === "Cover photo" && c.name.startsWith("we don"));
+const meta = [d.year, d.type === "single" ? "Single, digital only" : d.type, [d.label, d.catalog].filter(Boolean).join(", ")]
+  .filter(Boolean)
+  .join(" · ");
+const plainTitle = d.title.replace(/\*/g, "");
+---
+<Base title={plainTitle} description={`${plainTitle} (${d.year}) by The Last Vegas. ${d.notes.replace(/\*/g, "")}`}>
+  <section class="wrap head">
+    <div class="art">
+      {d.cover && (
+        <figure>
+          <Image src={d.cover} alt={d.coverAlt ?? `${plainTitle} cover`} widths={[400, 640, 900]} sizes="(min-width: 1000px) 520px, 100vw" loading="eager" />
+          {coverCredit.length > 0 && (
+            <figcaption>
+              {coverCredit.filter((c) => !(c.role === "Cover photo" && unknownCoverPhoto)).map((c) => `${c.role} by ${c.name}.`).join(" ")}
+              {unknownCoverPhoto && <> We don’t know who took the cover photo.{site.contactEmail && <> <a class="u" href={`mailto:${site.contactEmail}`}>Was it you?</a></>}</>}
+            </figcaption>
+          )}
+        </figure>
+      )}
+    </div>
+    <div class="text">
+      <p class="meta">{meta}</p>
+      <h1 set:html={inline(d.title)} />
+      <p class="body" set:html={inline(d.body ?? d.notes)} />
+      {d.links.length > 0 && (
+        <p class="links">
+          {d.links.map((l, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a class="u" href={l.url}>{l.label}</a></>)}
+        </p>
+      )}
+    </div>
+  </section>
+
+  {(d.tracks.length > 0 || d.highlights.length > 0 || d.lineup.length > 0 || otherCredits.length > 0) && (
+    <section class="wrap notes">
+      {(d.tracks.length > 0 || d.highlights.length > 0) && (
+        <div>
+          <h2>Songs</h2>
+          {d.tracks.length > 0 && <ol>{d.tracks.map((t) => <li set:html={inline(t)} />)}</ol>}
+          {d.highlights.length > 0 && <ul>{d.highlights.map((h) => <li set:html={inline(h)} />)}</ul>}
+        </div>
+      )}
+      {(d.lineup.length > 0 || otherCredits.length > 0) && (
+        <div>
+          <h2>Who played</h2>
+          {d.lineup.length > 0 && <p>{d.lineup.join(". ")}.</p>}
+          {otherCredits.length > 0 && <p>{otherCredits.map((c) => `${c.role}: ${c.name}.`).join(" ")}</p>}
+        </div>
+      )}
+    </section>
+  )}
+
+  {pics.length > 0 && (
+    <section class="wrap pics">
+      {pics.map((m, i) => (
+        <div style={`flex: ${i === 1 ? 1.6 : 1} 1 280px`}>
+          <Figure media={m} sizes="(min-width: 1000px) 420px, 100vw" />
+        </div>
+      ))}
+    </section>
+  )}
+
+  {d.press.length > 0 && (
+    <section class="wrap press">
+      {d.press.map((p) => <p set:html={inline(p)} />)}
+    </section>
+  )}
+
+  <nav class="wrap back" aria-label="Records">
+    <a class="u" href="/records">All the records</a>
+  </nav>
+</Base>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; gap: 40px 64px; padding-block: 24px 56px; align-items: flex-start; }
+  .art { flex: 1 1 420px; min-width: 0; max-width: 560px; }
+  .text { flex: 1 1 380px; min-width: 0; }
+  .meta { margin: 0 0 12px; font-family: var(--sans); font-weight: 700; font-size: 16px; color: var(--ink-3); }
+  .body { margin: 24px 0; font-size: clamp(19px, 1.4vw + 12px, 21px); color: var(--ink-2); max-width: 36rem; }
+  .links { font-family: var(--sans); font-weight: 700; font-size: 17px; }
+
+  .notes { display: flex; flex-wrap: wrap; gap: 32px 64px; padding-block: 48px; border-top: 2px solid var(--blood); }
+  .notes > div { flex: 1 1 380px; min-width: 0; max-width: 40rem; }
+  .notes h2 { font-size: 32px; margin-bottom: 16px; }
+  .notes ol, .notes ul { margin: 0; padding-left: 1.2em; }
+  .notes li + li { margin-top: 6px; }
+
+  .pics { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; padding-block: 24px; }
+  .pics > div { min-width: 0; }
+
+  .press { padding-block: 40px 8px; }
+  .press p { margin: 0; max-width: 44rem; }
+  .back { padding-block: 32px 8px; font-family: var(--sans); font-weight: 700; }
+</style>

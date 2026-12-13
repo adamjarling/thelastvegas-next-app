@@ -1,0 +1,28 @@
+order: 5
+years: "2012"
+title: Bad Decisions
+body: The first record we tracked in our own room in Chicago, with Adam and Tony McQuaid engineering
+  and Johnny K producing. That winter we did two weeks in Spain and opened East Coast dates for Guns
+  N’ Roses, and Bryan Wilkinson came in on guitar.
+photos:
+  - studio-2011
+  - atlanta-jump
+events:
+  - date: 2012-02
+    text: Two weeks in Spain, then East Coast dates opening for Guns N’ Roses.
+    cite: mail
+    source: "band-archive: raw/email-2026-11-tlv-mbox-2010-2015.md"
+  - date: "2012"
+    text: "*Bad Decisions* on FrostByte, AFM and Bickee."
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+  - date: 2012-06
+    text: Bryan Wilkinson joins on guitar.
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+    end: 2012-11
+  - date: 2012-02
+    text: "Atlanta: the Tabernacle or the House of Blues?"
+    missing: true
+    source: "band-archive: raw/email-2026-11-tlv-mbox-2010-2015.md"
+source: "band-archive: bands/band-the-last-vegas.md"

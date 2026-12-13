@@ -1,8 +1,94 @@
 ---
 import Base from "../layouts/Base.astro";
+import Figure from "../components/Figure.astro";
+import { inline, people, pick } from "../lib/content";
+
+const members = await people();
+const [lineup] = await pick(["sweet-salvation-shoot"]);
+const FIRST = 2003;
+const LAST = 2024;
+const HIATUS = [2018, 2024];
+const years = Array.from({ length: LAST - FIRST + 1 }, (_, i) => FIRST + i);
+const span = (m: (typeof members)[number]["data"]) =>
+  `${m.from - FIRST + 2} / ${(m.to ?? LAST) - FIRST + 3}`;
+const yearsText = (m: (typeof members)[number]["data"]) => (m.to ? `${m.from}–${m.to}` : `${m.from} on`);
 ---
-<Base title="The band">
-  <section class="wrap" style="padding-block: 24px 40px">
+<Base title="The band" description="Who played what in The Last Vegas, and when.">
+  <section class="wrap top">
     <h1>The band</h1>
+    <p class="lede">Who played what, and when. Nobody ever quit the band for good: everybody with “on” next to their name is still in it.</p>
+  </section>
+
+  <section class="wrap photo">
+    <Figure media={lineup} eager sizes="(min-width: 1240px) 1176px, 100vw" caption="The 2014 line-up." />
+  </section>
+
+  <section class="wrap people" aria-label="Members">
+    {members.map((m) => (
+      <div class:list={["person", { past: !m.data.current }]}>
+        <h2>{m.data.name}</h2>
+        <p class="role">{m.data.instrument}, {yearsText(m.data)}</p>
+        <p set:html={inline(m.data.line)} />
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap chart-wrap">
+    <h2>Who was in it when</h2>
+    <div class="scroll" role="img" aria-label={members.map((m) => `${m.data.name}, ${yearsText(m.data)}`).join("; ")}>
+      <div class="chart" style={`grid-template-columns: 10.5em repeat(${years.length}, minmax(26px, 1fr))`} aria-hidden="true">
+        <div></div>
+        {years.map((y) => (
+          <div class:list={["yr", { gone: y >= HIATUS[0] && y <= HIATUS[1] }]}>’{String(y).slice(2)}</div>
+        ))}
+        {members.map((m) => (
+          <>
+            <div class="nm">{m.data.name}</div>
+            <div class:list={["bar", { past: !m.data.current }]} style={`grid-column: ${span(m.data)}`}></div>
+          </>
+        ))}
+      </div>
+    </div>
+    <p class="key">Blue years are 2018–2024, when we were off the road.</p>
+  </section>
+
+  <section class="wrap also">
+    <p>Also on stage: Tony McQuaid on guitar and Colin on keys, percussion and backing vocals at Summerfest 2024. Before Chicago, Rory Davis (vocals, harmonica, organ) and Nate Tovo (bass) were in the first line-up. Both left in 2003.</p>
+    <p>Behind the glass and on the sleeves: Sanford Parker, Mary Westadt, Nikki Sixx, DJ Ashba, Marti Frederiksen, Kii Arens, Johnny K, Tony McQuaid, Maor Applebaum, Roy Z, Chris Laney. Photos by Brian Milo, Mary Westadt, Gene Ambo, Katarina Benzova and others we’re still naming.</p>
   </section>
 </Base>
+
+<style>
+  .top { padding-block: 24px 40px; }
+  .top p { margin: 20px 0 0; max-width: 42rem; }
+  .lede { font-size: clamp(19px, 1.4vw + 12px, 21px); color: var(--ink-2); }
+  .photo { padding-bottom: 56px; }
+
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 8px 48px; }
+  .person { padding-block: 24px; border-top: 2px solid var(--blood); }
+  .person.past { border-top-color: var(--rule); }
+  .person h2 { font-size: 30px; }
+  .role { margin: 8px 0 10px; font-family: var(--sans); font-weight: 700; font-size: 16px; color: var(--ink-3); }
+  .person p:last-child { margin: 0; font-size: 17px; }
+
+  .chart-wrap { padding-block: 72px 24px; }
+  .chart-wrap h2 { font-size: 36px; margin-bottom: 24px; }
+  .scroll { overflow-x: auto; padding-bottom: 8px; }
+  .chart { display: grid; gap: 8px 2px; min-width: 760px; align-items: center; }
+  .yr { font-family: var(--sans); font-weight: 700; font-size: 13px; color: var(--ink-3); text-align: center; }
+  .yr.gone { color: #8db8dd; }
+  .nm { grid-column: 1; font-family: var(--sans); font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .bar { height: 14px; background: var(--blood); }
+  .bar.past { background: #5e5850; }
+  .key { margin: 16px 0 0; font-size: 15px; font-style: italic; color: var(--ink-3); }
+
+  @media (max-width: 640px) {
+    .chart { min-width: 0; gap: 8px 1px; grid-template-columns: 7.2em repeat(22, minmax(8px, 1fr)) !important; }
+    .nm { font-size: 13px; }
+    .yr { font-size: 10px; }
+    .yr:nth-child(odd) { visibility: hidden; } /* every other year label fits */
+  }
+
+  .also { padding-block: 48px 8px; }
+  .also p { max-width: 44rem; color: var(--ink-2); }
+</style>

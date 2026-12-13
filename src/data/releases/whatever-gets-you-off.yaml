@@ -1,0 +1,41 @@
+title: Whatever Gets You Off
+year: 2009
+type: LP
+counted: true
+label: Eleven Seven Music
+cover: ../../assets/covers/wgyo.jpg
+coverAlt: "Whatever Gets You Off cover: a woman lying on red-lit asphalt beneath a barbed-wire band logo"
+notes: Produced by Nikki Sixx, DJ Ashba and Marti Frederiksen. Sleaze Roxx called it the best album
+  of 2009.
+body: Nikki Sixx signed us to Eleven Seven and produced this one with DJ Ashba and Marti
+  Frederiksen. We re-cut six songs from the 2008 record, and it put us on Mötley Crüe’s 2009 tour.
+  Years later “Apologize” closed out the first season of *Peacemaker*.
+credits:
+  - role: Produced by
+    name: Nikki Sixx, DJ Ashba and Marti Frederiksen
+  - role: Artwork
+    name: Kii Arens
+  - role: Cover photo
+    name: we don’t know who shot it
+lineup:
+  - Chad Cherry, vocals
+  - Adam Arling, guitar
+  - Johnny Wator, guitar
+  - Danny Smash, bass
+  - Nate Arling, drums
+highlights:
+  - “I’m Bad” topped the iTunes critics’ rock singles list for 2009.
+  - “Apologize” plays in the season 1 finale of *Peacemaker* on HBO Max.
+press:
+  - Sleaze Roxx made it their album of the year for 2009.
+photos:
+  - metro-2009-poster
+  - motley-kegs
+  - motley-tour-live
+links:
+  - label: Spotify
+    url: https://open.spotify.com/album/6GTlhDIRRMsDOoAp7szHeE
+  - label: Apple Music
+    url: https://music.apple.com/us/album/whatever-gets-you-off/1695704772
+source: "band-archive: bands/band-the-last-vegas.md (Releases, pinned artwork and Peacemaker); cover
+  and links: old thelastvegas.com source, data/albums.ts (main @ b7df8ed)"

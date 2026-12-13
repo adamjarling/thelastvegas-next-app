@@ -1,0 +1,36 @@
+order: 6
+years: 2013–2014
+title: Sweet Salvation
+body: Fans paid for this one through PledgeMusic, and the people who chipped in got the Z EP too. We
+  cut it at Groovemaster in Chicago with Roy Z, headlined Europe in the fall of 2013, toured the UK
+  and Europe in spring 2014, and went back that October with Skid Row.
+photos:
+  - sweet-salvation-shoot
+  - skid-row-2014-poster
+events:
+  - date: "2013"
+    text: PledgeMusic campaign for the new record.
+    cite: press
+    source: "band-archive: raw/research-2026-09-thelastvegas.md (external, see BF)"
+  - date: "2013"
+    text: The Z EP, a CD just for contributors.
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+  - date: 2013-10-23
+    text: Headlining Spain, Croatia, Germany, Switzerland and Belgium.
+    cite: tour sheet
+    source: "band-archive: raw/drive-2026-10-tlv-docs.md"
+    end: 2013-11-09
+  - date: "2014"
+    text: "*Sweet Salvation*, produced by Roy Z."
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+  - date: 2014-05
+    text: About 20 UK and European shows, from Southampton on May 15.
+    cite: tour list
+    source: "band-archive: reference/tlv-attachments-review.md"
+  - date: 2014-10
+    text: UK tour supporting Skid Row.
+    cite: press
+    source: "band-archive: bands/band-the-last-vegas.md"
+source: "band-archive: bands/band-the-last-vegas.md"

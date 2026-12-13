@@ -1,0 +1,30 @@
+order: 7
+years: 2015–2017
+title: Eat Me, then five weeks gone
+body: We tracked *Eat Me* fast in the summer of 2015, right before Chad moved to LA, and Chris Laney
+  mixed it in Stockholm. In late 2016 we spent five weeks in the UK and Europe. Best European tour
+  we ever did.
+photos:
+  - hard-rock-hell
+  - rheine
+events:
+  - date: "2015"
+    text: "*Eat Me* tracked in Chicago. Chad moves to Los Angeles."
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+    when: Summer 2015
+  - date: "2016"
+    text: "*Eat Me* on AFM Records. “Bloodthirsty” comes out as a digital single."
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+  - date: 2016-11-09
+    text: Five weeks in the UK and Europe, with Hard Rock Hell and a run with The Quireboys.
+    cite: tour sheet
+    source: "band-archive: raw/drive-2026-10-tlv-docs.md"
+    end: 2016-12-11
+  - date: 2017-07-08
+    text: Summerfest, Milwaukee, Harley-Davidson stage.
+    cite: poster
+    source: "band-archive: output/thelastvegas-media-shortlist.md #23; T7
+      01_Adam/Bands/The-Last-Vegas/Posters : Flyers/2017/tlv-summerfest-2017.jpg"
+source: "band-archive: bands/band-the-last-vegas.md"

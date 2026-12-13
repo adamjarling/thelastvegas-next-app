@@ -1,0 +1,27 @@
+title: Bad Decisions
+year: 2012
+type: LP
+counted: true
+label: FrostByte, AFM, Bickee
+cover: ../../assets/covers/baddecisions.jpg
+notes: The first record we tracked in our own room in Chicago.
+credits:
+  - role: Produced and mixed by
+    name: Johnny K
+  - role: Engineered by
+    name: Adam Arling and Tony McQuaid
+  - role: Mastered by
+    name: Maor Applebaum
+  - role: Artwork
+    name: Kii Arens
+links:
+  - label: Spotify
+    url: https://open.spotify.com/album/2PDXoyaYeM2FGLGM91BUck
+  - label: Apple Music
+    url: https://music.apple.com/us/album/bad-decisions/1444089490
+photos:
+  - studio-2011
+  - atlanta-jump
+source: "band-archive: bands/band-the-last-vegas.md (Releases, pinned artwork); band-archive:
+  raw/email-2026-11-tlv-mbox-2010-2015.md; links: old thelastvegas.com source, data/albums.ts (main
+  @ b7df8ed)"

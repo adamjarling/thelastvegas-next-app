@@ -1,0 +1,73 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import { inline, releases } from "../../lib/content";
+
+const all = await releases();
+const main = all.filter((r) => r.data.counted || r.data.type === "single");
+const reissue = all.find((r) => r.data.type === "reissue");
+const meta = (d: (typeof all)[number]["data"]) =>
+  [d.year, d.type === "single" ? "Single, digital only" : d.type, [d.label, d.catalog].filter(Boolean).join(", ")]
+    .filter(Boolean)
+    .join(" · ");
+const lps = all.filter((r) => r.data.counted && r.data.type === "LP").length;
+const eps = all.filter((r) => r.data.counted && r.data.type === "EP").length;
+const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+---
+<Base title="Records" description="Every Last Vegas record, 2004 to 2016, with the liner notes we wish we’d printed.">
+  <section class="wrap top">
+    <h1>Records</h1>
+    <p class="lede">{cap(words[lps])} LPs and {words[eps]} EPs between 2004 and 2016, plus a digital single, “Bloodthirsty,” in 2016. These are the liner notes we wish we’d printed.</p>
+  </section>
+
+  <div class="wrap list">
+    {main.map((r, i) => (
+      <article class:list={{ wide: i % 3 === 0 }}>
+        <a href={`/records/${r.id}`} class="art" tabindex="-1" aria-hidden="true">
+          {r.data.cover && (
+            <Image src={r.data.cover} alt="" widths={[320, 480, 720]} sizes="(min-width: 1000px) 360px, 90vw" />
+          )}
+        </a>
+        <div class="text">
+          <h2><a href={`/records/${r.id}`} set:html={inline(r.data.title)} /></h2>
+          <p class="meta">{meta(r.data)}</p>
+          <p set:html={inline(r.data.notes)} />
+          {r.data.credits.length > 0 && (
+            <p class="credits">
+              {r.data.credits.map((c) => `${c.role}: ${c.name}.`).join(" ")}
+            </p>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  {reissue && (
+    <section class="wrap aside">
+      <p>
+        Not counted above: a {reissue.data.year} digital release of six songs from the 2008 record that didn’t get re-cut for <i>Whatever Gets You Off</i> ({reissue.data.tracks.join(", ")}).
+      </p>
+    </section>
+  )}
+</Base>
+
+<style>
+  .top { padding-block: 24px 40px; }
+  .top p { margin: 20px 0 0; max-width: 42rem; }
+  .lede { font-size: clamp(19px, 1.4vw + 12px, 21px); color: var(--ink-2); }
+
+  .list { display: flex; flex-direction: column; }
+  article { display: flex; flex-wrap: wrap; gap: 24px 48px; padding-block: 40px; border-top: 1px solid var(--rule); align-items: flex-start; }
+  .art { flex: 0 1 280px; min-width: 0; }
+  article.wide .art { flex-basis: 380px; }
+  .text { flex: 1 1 380px; min-width: 0; max-width: 40rem; }
+  h2 { font-size: clamp(30px, 3vw, 42px); }
+  h2 a:hover { color: var(--blood-hi); }
+  .meta { margin: 10px 0 16px; font-family: var(--sans); font-weight: 700; font-size: 16px; color: var(--ink-3); }
+  .text p { margin-top: 0; }
+  .credits { font-size: 16px; color: var(--ink-2); }
+
+  .aside { padding-block: 32px 24px; border-top: 2px solid var(--blood); }
+  .aside p { margin: 0; max-width: 44rem; font-size: 17px; color: var(--ink-3); }
+</style>

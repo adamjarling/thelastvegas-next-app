@@ -1,0 +1,34 @@
+order: 2
+years: 2006–2008
+title: On our own dime
+body: "Off the label, we paid for the next ones ourselves: an EP and a full-length. “Raw Dog” ended
+  up in *Guitar Hero II*, *Spin* picked us out at SXSW, and Danny Smash came in on bass."
+photos:
+  - q101-stage
+events:
+  - date: "2006"
+    text: “Raw Dog” in *Guitar Hero II*, as a bonus track and on the box art.
+    cite: press
+    source: "band-archive: raw/research-2026-09-thelastvegas.md (external, see BF)"
+  - date: "2007"
+    text: "*High Class Trash* EP, recorded at Wall to Wall."
+    cite: band diary
+    source: "band-archive: raw/email-2026-11-tlv-diary-2001-2009.md"
+  - date: 2008-01
+    text: "*The Last Vegas*, recorded at Rax Traxx. Artwork by Mary Westadt."
+    cite: band diary
+    source: "band-archive: raw/email-2026-11-tlv-diary-2001-2009.md"
+  - date: "2008"
+    text: SXSW. *Spin* calls us their best new discovery.
+    cite: press
+    source: "band-archive: raw/research-2026-09-thelastvegas.md (external, see BF)"
+  - date: "2008"
+    text: Danny Smash replaces Anthony Rubino on bass.
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+    when: Fall 2008
+  - date: unknown
+    text: Why things ended with Get Hip.
+    missing: true
+    source: "band-archive: bands/band-the-last-vegas.md"
+source: "band-archive: bands/band-the-last-vegas.md"

@@ -1,0 +1,21 @@
+title: Seal the Deal
+year: 2006
+type: LP
+counted: true
+label: Get Hip Recordings
+catalog: GH-1133
+cover: ../../assets/covers/seal.jpg
+notes: Chad Cherry’s first record with us, and our last for Get Hip. “Raw Dog” is on this one.
+credits:
+  - role: Sleeve
+    name: Adam Arling
+  - role: Bass
+    name: Anthony Rubino
+links:
+  - label: Spotify
+    url: https://open.spotify.com/album/4mI4gT1BkSsGxcNZ18Erkq
+  - label: Apple Music
+    url: https://music.apple.com/us/album/seal-the-deal/537176274
+source: "band-archive: bands/band-the-last-vegas.md (Releases, pinned sleeve and bass credits);
+  band-archive: raw/email-2026-11-tlv-diary-2001-2009.md; links: old thelastvegas.com source,
+  data/albums.ts (main @ b7df8ed)"

@@ -1,0 +1,37 @@
+---
+// One picture with a liner-note caption. Width follows the photo, not a grid.
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { inline } from "../lib/content";
+import { site } from "../site";
+
+interface Props {
+  media: CollectionEntry<"media">;
+  sizes: string;
+  caption?: string; // overrides the record's caption for this spot
+  eager?: boolean;
+  class?: string;
+}
+const { media, sizes, caption, eager = false, class: cls } = Astro.props;
+const { file, alt, credit } = media.data;
+const widths = [400, 640, 960, 1280, 1800].filter((w) => w < file.width).concat(file.width);
+const unknown = credit?.startsWith("Photographer unknown");
+const text = caption ?? media.data.caption;
+---
+<figure class={cls}>
+  <Image
+    src={file}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    loading={eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : undefined}
+  />
+  <figcaption>
+    <Fragment set:html={inline(text)} />
+    {credit && <> {credit}</>}
+    {unknown && site.contactEmail && (
+      <> <a class="u" href={`mailto:${site.contactEmail}`}>Yours?</a></>
+    )}
+  </figcaption>
+</figure>

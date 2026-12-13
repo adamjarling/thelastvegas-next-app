@@ -1,0 +1,20 @@
+title: Lick ’Em and Leave ’Em
+year: 2004
+type: LP
+counted: true
+label: Get Hip Recordings
+catalog: GH-1117
+cover: ../../assets/covers/lickem.jpg
+notes: Cut in two days at Volume Studios in Chicago with Sanford Parker. Matt Tanner on vocals.
+credits:
+  - role: Recorded with
+    name: Sanford Parker
+  - role: Vocals
+    name: Matt Tanner
+links:
+  - label: Spotify
+    url: https://open.spotify.com/album/0WCks6QCVVseQNrbBmDKCK
+  - label: Apple Music
+    url: https://music.apple.com/us/album/lick-em-and-leave-em/537163722
+source: "band-archive: bands/band-the-last-vegas.md (Releases); links: old thelastvegas.com source,
+  data/albums.ts (main @ b7df8ed)"

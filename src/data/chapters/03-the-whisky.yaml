@@ -1,0 +1,22 @@
+order: 3
+years: "2008"
+title: The Whisky
+body: One night at the Whisky a Go-Go, playing for Mötley Crüe, got us a deal with Nikki Sixx’s
+  Eleven Seven Music, management with Tenth Street, a pile of Gibson gear and the opening slot on
+  Mötley’s 2009 tour. It came through Guitar Center’s On-Stage search.
+photos:
+  - portrait-2008
+events:
+  - date: 2008-11-10
+    text: Final at the Whisky a Go-Go, Los Angeles. Mötley Crüe pick us.
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+  - date: 2008-12
+    text: A UK tour with The Almighty gets cancelled when they break up a month before.
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+  - date: 2008-11
+    text: The night itself, told by somebody who was in the room.
+    missing: true
+    source: "band-archive: bands/band-the-last-vegas.md"
+source: "band-archive: bands/band-the-last-vegas.md"

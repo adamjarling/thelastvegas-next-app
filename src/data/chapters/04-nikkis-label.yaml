@@ -1,0 +1,32 @@
+order: 4
+years: 2009–2011
+title: Nikki’s label, Mötley’s tour
+body: Nikki produced *Whatever Gets You Off* with DJ Ashba and Marti Frederiksen, and we went out
+  across the US with Mötley Crüe. Then AC/DC in Des Moines, and an EP with Johnny K.
+photos:
+  - motley-tour-live
+  - acdc-day-sheet
+events:
+  - date: "2009"
+    text: "*Whatever Gets You Off* on Eleven Seven. Artwork by Kii Arens."
+    cite: band
+    source: "band-archive: bands/band-the-last-vegas.md"
+  - date: "2009"
+    text: Mötley Crüe’s “Saints of Los Angeles” tour, with Theory of a Deadman and Hinder.
+    cite: press
+    source: "band-archive: bands/band-the-last-vegas.md"
+  - date: 2009-06-05
+    text: Record release party at Metro, Chicago.
+    cite: poster
+    source: "band-archive: output/thelastvegas-media-shortlist.md #19; T7
+      01_Adam/Bands/The-Last-Vegas/Photos/2009/2009 Motley Crue Tour/Motley:TLV/2009-6-05.jpg"
+  - date: 2010-04-17
+    text: Opening for AC/DC, Wells Fargo Arena, Des Moines.
+    cite: day sheet
+    source: "band-archive: output/thelastvegas-media-shortlist.md #5; T7
+      01_Adam/Bands/The-Last-Vegas/Photos/2010/AC:DC Dean Pics/IMG_0098.JPG"
+  - date: 2011-11-29
+    text: "*Other Side* EP, produced by Johnny K."
+    cite: band newsletter
+    source: "band-archive: raw/email-2026-10-tlv-other-years.md"
+source: "band-archive: bands/band-the-last-vegas.md"

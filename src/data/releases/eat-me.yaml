@@ -1,0 +1,22 @@
+title: Eat Me
+year: 2016
+type: LP
+counted: true
+label: AFM Records
+cover: ../../assets/covers/eatme.jpg
+notes: Tracked fast in Chicago in the summer of 2015, right before Chad moved to LA.
+credits:
+  - role: Mixed by
+    name: Chris Laney, in Stockholm
+links:
+  - label: Spotify
+    url: https://open.spotify.com/album/2bJQCfd3rn6bdW6pxr0Jbe
+  - label: Apple Music
+    url: https://music.apple.com/us/album/eat-me/1076912741
+  - label: AFM Records shop
+    url: https://shop.afm-records.de/audio/heavy-metal-hard-rock/958/the-last-vegas-eat-me-digipak-cd
+photos:
+  - hard-rock-hell
+  - europe-2016-poster
+source: "band-archive: bands/band-the-last-vegas.md (Releases; Chad Cherry move pinned); links: old
+  thelastvegas.com source, data/albums.ts (main @ b7df8ed)"

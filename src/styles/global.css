@@ -47,9 +47,24 @@ h1, h2, h3 {
   line-height: 1;
   margin: 0;
 }
-h1 { font-size: clamp(44px, 5.4vw, 76px); line-height: 0.98; }
-h2 { font-size: clamp(34px, 4.4vw, 60px); }
+h1, h2, h3 { text-transform: uppercase; letter-spacing: -0.03em; }
+h1 { font-size: clamp(44px, 6.6vw, 104px); line-height: 1.04; }
+h2 { font-size: clamp(32px, 4.4vw, 60px); line-height: 0.95; }
 h3 { font-size: 28px; }
+
+/* Off the poster: headline lines knocked out of blood-red bars, the way the
+   Metro and Summerfest bills set the band's name. Each wrapped line gets its own
+   bar. Only page titles and Story chapter openers use it, so the red stays rare. */
+.bar {
+  background: var(--blood);
+  color: var(--ink);
+  padding: 0.02em 0.14em 0.07em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.bar.alt { background: var(--ink); color: var(--paper); }
+h1:has(.bar) { line-height: 1.16; }
+h2:has(.bar) { line-height: 1.2; }
 
 figure { margin: 0; }
 figcaption, .caption {

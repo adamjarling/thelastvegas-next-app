@@ -10,7 +10,7 @@ const list = await Promise.all(
 ---
 <Base title="The story" description="How The Last Vegas went down, 2003 to now, from the emails, posters and day sheets we kept.">
   <section class="wrap top">
-    <h1>How it went down</h1>
+    <h1><span class="bar">How it went down</span></h1>
     <p class="lede">The short version of twenty-odd years. Every date here comes from something we kept: an email, a poster, a day sheet. Where we don’t know, we say so.</p>
   </section>
 
@@ -23,7 +23,7 @@ const list = await Promise.all(
       <div class:list={["wrap", "inner", { flip: i % 2 === 1 }]}>
         <div class="text">
           <p class="years">{c.data.years}</p>
-          <h2 id={`${c.id}-h`}>{c.data.title}</h2>
+          <h2 id={`${c.id}-h`}><span class="bar">{c.data.title}</span></h2>
           <p class="body" set:html={inline(c.data.body)} />
           <dl class="events">
             {c.data.events.map((e) => (
@@ -74,7 +74,7 @@ const list = await Promise.all(
   .pics { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
   .pics.single { padding-top: 48px; }
 
-  .years { margin: 0 0 8px; font-family: var(--sans); font-weight: 700; font-size: 17px; color: var(--ink-3); }
+  .years { margin: 0 0 10px; font-family: var(--sans); font-weight: 900; font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.03em; line-height: 1; color: var(--blood-hi); }
   h2 { margin-bottom: 22px; }
   .body { margin: 0 0 32px; max-width: 38rem; }
 

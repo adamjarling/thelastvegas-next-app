@@ -37,7 +37,7 @@ const plainTitle = d.title.replace(/\*/g, "");
     </div>
     <div class="text">
       <p class="meta">{meta}</p>
-      <h1 set:html={inline(d.title)} />
+      <h1><span class="bar" set:html={inline(d.title)} /></h1>
       <p class="body" set:html={inline(d.body ?? d.notes)} />
       {d.links.length > 0 && (
         <p class="links">

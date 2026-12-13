@@ -68,7 +68,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   }
   .logo { height: 64px; width: auto; }
   nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--sans); font-weight: 700; font-size: 16px; }
-  .site-head nav { font-weight: 900; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; gap: 6px 28px; }
+  .site-head nav { font-family: var(--display); font-weight: 400; font-size: 17px; text-transform: uppercase; letter-spacing: 0; gap: 6px 28px; }
   nav a[aria-current="page"] { border-bottom: 3px solid var(--blood); }
   .site-foot { border-top: 1px solid var(--rule); margin-top: 40px; color: var(--ink-3); font-size: 16px; }
   .site-foot .wrap {
@@ -76,5 +76,5 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     padding-block: 36px 44px;
   }
   .site-foot p { margin: 0; max-width: 34rem; }
-  .site-foot nav { font-family: var(--serif); font-weight: 400; gap: 6px 22px; }
+  .site-foot nav { font-family: var(--text); font-weight: 400; gap: 6px 22px; }
 </style>

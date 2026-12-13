@@ -8,10 +8,10 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/libre-caslon-text':
+      '@fontsource/libre-franklin':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/libre-franklin':
+      '@fontsource/special-elite':
         specifier: ^5.3.1
         version: 5.3.1
       astro:
@@ -275,11 +275,11 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
-  '@fontsource/libre-caslon-text@5.3.1':
-    resolution: {integrity: sha512-avwhEHOaj5FuB4negxYOcmOKw9qehZw/KVqZKbxhT5cQEm7XRzttv3f5+eJKVPlxYvMcOW3pCDZPle9K69XzIw==}
-
   '@fontsource/libre-franklin@5.3.1':
     resolution: {integrity: sha512-xLKwMuE5vshuav1QVumzBAUIBkwozkZSVLk7H76y3fAre6xVlgQ4h2Ol8+8wI0MQ92IuOERCmmI8P8KLNM/5Tg==}
+
+  '@fontsource/special-elite@5.3.1':
+    resolution: {integrity: sha512-FhXVJhNc+h6NCekbrLItM74x7maX1qg0PxCYVjJ9E20a5O6qqXJcH9BMvzoZlt3Cha9+y0Yio7rTsGerK5eTQA==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1887,9 +1887,9 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@fontsource/libre-caslon-text@5.3.1': {}
-
   '@fontsource/libre-franklin@5.3.1': {}
+
+  '@fontsource/special-elite@5.3.1': {}
 
   '@img/colour@1.1.0':
     optional: true

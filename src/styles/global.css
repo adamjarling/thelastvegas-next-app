@@ -1,11 +1,8 @@
-/* Theme 1, "tour laminate". Tokens taken from the Claude Design canvas.
-   Blood red is for rules and link underlines only, never body text. */
-@import "@fontsource/libre-franklin/latin-400.css";
+/* Theme 1, "tour laminate", typed like a 90s zine (Adam, 2026-12-13).
+   Special Elite (a worn typewriter) for reading and for headlines; Libre Franklin bold
+   only for small labels (dates, release details). Blood red for bars, rules and links. */
 @import "@fontsource/libre-franklin/latin-700.css";
-@import "@fontsource/libre-franklin/latin-900.css";
-@import "@fontsource/libre-caslon-text/latin-400.css";
-@import "@fontsource/libre-caslon-text/latin-400-italic.css";
-@import "@fontsource/libre-caslon-text/latin-700.css";
+@import "@fontsource/special-elite/400.css";
 
 :root {
   --paper: #13100f;
@@ -16,20 +13,22 @@
   --ink-3: #a89f92; /* captions; 7:1 on --paper */
   --blood: #842827; /* sampled from the Whatever Gets You Off cover */
   --blood-hi: #e0574f; /* hover/focus; 4.6:1 on --paper */
-  --serif: "Libre Caslon Text", Georgia, serif;
+  --text: "Special Elite", "Courier New", Courier, monospace;
+  --display: "Special Elite", "Courier New", Courier, monospace;
   --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
   --measure: 1240px;
   --gutter: clamp(18px, 4vw, 32px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* Special Elite has no italic or bold. Never let the browser fake them. */
+html { -webkit-text-size-adjust: 100%; font-synthesis: none; }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--serif);
-  font-size: clamp(17px, 1.1vw + 12px, 19px);
+  font-family: var(--text);
+  font-size: clamp(16px, 0.9vw + 11px, 18px);
   line-height: 1.6;
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -40,15 +39,16 @@ a.u, .prose a { border-bottom: 2px solid var(--blood); }
 a.u:hover, .prose a:hover { border-color: var(--blood-hi); }
 :focus-visible { outline: 3px solid var(--blood-hi); outline-offset: 3px; }
 
+/* Headlines: the typewriter blown up on the photocopier. */
 h1, h2, h3 {
-  font-family: var(--sans);
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
   line-height: 1;
   margin: 0;
 }
-h1, h2, h3 { text-transform: uppercase; letter-spacing: -0.03em; }
-h1 { font-size: clamp(44px, 6.6vw, 104px); line-height: 1.04; }
+h1 { font-size: clamp(44px, 6.6vw, 104px); line-height: 1.12; }
 h2 { font-size: clamp(32px, 4.4vw, 60px); line-height: 0.95; }
 h3 { font-size: 28px; }
 
@@ -63,14 +63,16 @@ h3 { font-size: 28px; }
   box-decoration-break: clone;
 }
 .bar.alt { background: var(--ink); color: var(--paper); }
-h1:has(.bar) { line-height: 1.16; }
+h1:has(.bar) { line-height: 1.2; }
 h2:has(.bar) { line-height: 1.2; }
+
+/* Titles in running text: underlined, the way a typed manuscript marks them. */
+i, em { font-style: normal; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 
 figure { margin: 0; }
 figcaption, .caption {
   margin-top: 10px;
-  font-style: italic;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--ink-3);
 }

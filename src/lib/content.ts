@@ -61,5 +61,5 @@ export function when(e: { date: string; end?: string; when?: string }) {
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-/** Data text allows *italics* for titles and nothing else. */
+/** Data text allows *title* (rendered as <i>, shown underlined) and nothing else. */
 export const inline = (s: string) => esc(s).replace(/\*([^*]+)\*/g, "<i>$1</i>");

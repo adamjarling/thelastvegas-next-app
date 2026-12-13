@@ -29,7 +29,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   </head>
   <body>
     <a class="skip" href="#main">Skip to the page</a>
-    <div class="bar" aria-hidden="true"></div>
+    <div class="topbar" aria-hidden="true"></div>
     <header class="wrap site-head">
       <a href="/" aria-label="The Last Vegas, home" aria-current={path === "/" ? "page" : undefined}>
         <Image src={logo} alt="" height={64} densities={[1, 2]} loading="eager" class="logo" />
@@ -60,7 +60,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 </html>
 
 <style>
-  .bar { height: 6px; background: var(--blood); }
+  .topbar { height: 6px; background: var(--blood); }
   .site-head {
     display: flex; flex-wrap: wrap; gap: 14px 40px;
     align-items: center; justify-content: space-between;
@@ -68,7 +68,8 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   }
   .logo { height: 64px; width: auto; }
   nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--sans); font-weight: 700; font-size: 16px; }
-  nav a[aria-current="page"] { border-bottom: 2px solid var(--blood); }
+  .site-head nav { font-weight: 900; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; gap: 6px 28px; }
+  nav a[aria-current="page"] { border-bottom: 3px solid var(--blood); }
   .site-foot { border-top: 1px solid var(--rule); margin-top: 40px; color: var(--ink-3); font-size: 16px; }
   .site-foot .wrap {
     display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between;

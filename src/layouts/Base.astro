@@ -1,0 +1,79 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/tlv-logo-white.png";
+import { site } from "../site";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = "The Last Vegas, a rock and roll band from Chicago." } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="theme-color" content="#13100F" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+    <div class="bar" aria-hidden="true"></div>
+    <header class="wrap site-head">
+      <a href="/" aria-label="The Last Vegas, home" aria-current={path === "/" ? "page" : undefined}>
+        <Image src={logo} alt="" height={64} densities={[1, 2]} loading="eager" class="logo" />
+      </a>
+      <nav aria-label="Main">
+        {site.nav.map((l) => (
+          <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        {site.contactEmail && (
+          <p>
+            Got a photo, a ticket stub, a story, or the name of whoever shot one of these?{" "}
+            <a class="u" href={`mailto:${site.contactEmail}`}>Write to us.</a>
+          </p>
+        )}
+        <nav aria-label="Elsewhere">
+          {site.elsewhere.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .bar { height: 6px; background: var(--blood); }
+  .site-head {
+    display: flex; flex-wrap: wrap; gap: 14px 40px;
+    align-items: center; justify-content: space-between;
+    padding-block: 22px 18px;
+  }
+  .logo { height: 64px; width: auto; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--sans); font-weight: 700; font-size: 16px; }
+  nav a[aria-current="page"] { border-bottom: 2px solid var(--blood); }
+  .site-foot { border-top: 1px solid var(--rule); margin-top: 40px; color: var(--ink-3); font-size: 16px; }
+  .site-foot .wrap {
+    display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between;
+    padding-block: 36px 44px;
+  }
+  .site-foot p { margin: 0; max-width: 34rem; }
+  .site-foot nav { font-family: var(--serif); font-weight: 400; gap: 6px 22px; }
+</style>

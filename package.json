@@ -1,38 +1,24 @@
 {
-  "name": "the-last-vegas-next",
-  "version": "2.0.0",
-  "author": {
-    "name": "Adam J. Arling",
-    "email": "aarling@gmail.com",
-    "url": "https://adamarling.com"
-  },
+  "name": "thelastvegas-archive",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
-    "framer-motion": "^12.4.7",
-    "image-size": "^1.2.0",
-    "next": "^15.1.7",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-icons": "^5.4.0",
-    "react-masonry-css": "^1.0.16",
-    "react-obfuscate": "^3.6.9",
-    "sharp": "^0.33.5",
-    "yet-another-react-lightbox": "^3.21.8"
+    "@fontsource/libre-caslon-text": "^5.3.1",
+    "@fontsource/libre-franklin": "^5.3.1",
+    "astro": "^7.5.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.18",
-    "@types/node": "^22.13.4",
-    "@types/react": "^19.0.10",
-    "@types/react-dom": "^19.0.4",
-    "eslint": "^9.20.0",
-    "eslint-config-next": "^15.1.7",
-    "eslint-config-prettier": "^10.0.1",
-    "tailwindcss": "^4.0.6",
-    "typescript": "^5.7.3"
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

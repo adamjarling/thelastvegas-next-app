@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/about", "destination": "/band", "permanent": true },
+    { "source": "/discography", "destination": "/records", "permanent": true },
+    { "source": "/discography/:path*", "destination": "/records", "permanent": true },
+    { "source": "/live", "destination": "/shows", "permanent": true },
+    { "source": "/photos", "destination": "/pictures", "permanent": true },
+    { "source": "/videos", "destination": "/pictures", "permanent": false }
+  ]
+}

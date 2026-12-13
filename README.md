@@ -1,23 +1,13 @@
-# The Last Vegas
+# thelastvegas.com
 
-Website for Chicago rock band The Last Vegas.
+Static archive site for The Last Vegas. Astro, built by Vercel.
 
-## Includes
+- `pnpm dev`: local server
+- `pnpm build`: type-check, then build to `dist/`
 
-- Using [Next13](https://nextjs.org/) `/app` directory and Server components by default
-- Typescript
-- [TailwindCSS](https://tailwindcss.com/)
-- ESLint via Prettier
-- Google Analytics (UA) example
-- OpenGraph dynamic image setup using [Vercel's OG package](https://vercel.com/docs/concepts/functions/edge-functions/og-image-generation)
-- Masonry photo gallery w/ Lightbox support
-- Parallax Hero components (Video and Image)
-- [Framer Motion](https://www.framer.com/motion/) support
+Content lives in `src/data/<collection>/*.yaml` (releases, shows, people, chapters, media),
+generated from Adam's band archive. The schemas in `src/content.config.ts` require a
+`source` on every record; records with `visibility: private` are never rendered.
 
-## Getting Started
-
-Clone the app and run `npm i`
-
-Update the `package.json` file to the new site info
-
-Update the config file `nttb-config.ts`
+Design: Theme 1 of the Claude Design canvas "The Last Vegas — Archive Site".
+Rules: `output/thelastvegas-design-rules.md` in the band archive.

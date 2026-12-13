@@ -1,0 +1,70 @@
+/* Theme 1, "tour laminate". Tokens taken from the Claude Design canvas.
+   Blood red is for rules and link underlines only, never body text. */
+@import "@fontsource/libre-franklin/latin-400.css";
+@import "@fontsource/libre-franklin/latin-700.css";
+@import "@fontsource/libre-franklin/latin-900.css";
+@import "@fontsource/libre-caslon-text/latin-400.css";
+@import "@fontsource/libre-caslon-text/latin-400-italic.css";
+@import "@fontsource/libre-caslon-text/latin-700.css";
+
+:root {
+  --paper: #13100f;
+  --paper-2: #1a1513;
+  --rule: #2c2724;
+  --ink: #ede6da;
+  --ink-2: #d6cec1;
+  --ink-3: #a89f92; /* captions; 7:1 on --paper */
+  --blood: #842827; /* sampled from the Whatever Gets You Off cover */
+  --blood-hi: #e0574f; /* hover/focus; 4.6:1 on --paper */
+  --serif: "Libre Caslon Text", Georgia, serif;
+  --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --measure: 1240px;
+  --gutter: clamp(18px, 4vw, 32px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.1vw + 12px, 19px);
+  line-height: 1.6;
+}
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--ink); text-decoration: none; }
+a:hover { color: var(--blood-hi); }
+a.u, .prose a { border-bottom: 2px solid var(--blood); }
+a.u:hover, .prose a:hover { border-color: var(--blood-hi); }
+:focus-visible { outline: 3px solid var(--blood-hi); outline-offset: 3px; }
+
+h1, h2, h3 {
+  font-family: var(--sans);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0;
+}
+h1 { font-size: clamp(44px, 5.4vw, 76px); line-height: 0.98; }
+h2 { font-size: clamp(34px, 4.4vw, 60px); }
+h3 { font-size: 28px; }
+
+figure { margin: 0; }
+figcaption, .caption {
+  margin-top: 10px;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.wrap { max-width: var(--measure); margin: 0 auto; padding-inline: var(--gutter); }
+.skip {
+  position: absolute; left: var(--gutter); top: -100px;
+  background: var(--ink); color: var(--paper); padding: 8px 14px;
+  font-family: var(--sans); font-weight: 700;
+}
+.skip:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
